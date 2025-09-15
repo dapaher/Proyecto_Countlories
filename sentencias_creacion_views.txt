@@ -1,0 +1,6 @@
+------- A continuación se muestran las sentencias de creación de las dos vistas de la base de datos, por si hubiese algún problema al importarla. ---------------
+
+CREATE VIEW `vcomidas` AS SELECT x.`id_alimento`,x.`id_comida`,x.`id_porcion`,x.`cantidad`,y.nombre,z.nombre as `porcion`,z.cantidad as cantidad_porcion, u.`id` as `id_unidad` FROM `comida_alimento_porcion` x,`alimentos` y,`porciones` z, `unidades` u WHERE x.`id_alimento`=y.id AND x.`id_porcion`=z.id AND z.`id_unidades`=u.`id`;
+
+
+CREATE VIEW `vnutrientescomida` AS SELECT x.`id_comida`,round((x.`cantidad`*z.`cantidad`*an.`valor`)/100,2) as `valor_calculado`,an.`id_nutriente` FROM `comida_alimento_porcion` x,`porciones` z,`alimentos_nutrientes` an WHERE x.`id_alimento`=an.`id_alimento` AND x.`id_porcion`=z.`id`;
